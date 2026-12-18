@@ -1,6 +1,6 @@
 # A atividade diária salva ocupa memória (e disco) demais
 
-**De:** Rafa, engenheiro de dados
+**De:** Diego, da Engenharia de Dados
 
 A gente salva a **atividade diária por cliente** (eventos, sessões, aparelhos,
 tempo e compras por cliente e por dia) para o time de fraude usar. O arquivo

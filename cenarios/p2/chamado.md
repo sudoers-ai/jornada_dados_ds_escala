@@ -1,6 +1,6 @@
 # Os meses não somam o total depois que particionei os arquivos
 
-**De:** Rafa, engenheiro de dados
+**De:** Diego, da Engenharia de Dados
 
 Para o relatório mensal ler mais rápido, separei o clickstream em **seis
 partições, uma por mês** (blocos de 30 dias, na ordem das datas), e conto os

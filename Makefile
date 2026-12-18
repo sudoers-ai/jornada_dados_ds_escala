@@ -12,6 +12,18 @@ SHELL := /bin/bash
 DC    := docker compose
 NO_JUPYTER := $(DC) exec -T jupyter
 
+# as pecas comuns da familia (imagens + momento): instalar, atualizar,
+# restaurar-momento, conferir-momento, liga-momento-instalado.
+# Esta disciplina NAO tem banco: o momento (o universo da Liga) vem imutavel
+# na imagem liga-dados, num volume, e a extensao do clickstream so o le. Por
+# isso o "banco" do liga.mk aponta para o servico jupyter, e o momento e
+# lido/conferido por gerador.momento.
+LIGA_SERVICO_BANCO := liga-dados
+LIGA_VOLUME_BANCO  := momento
+LIGA_CMD_MOMENTO   := $(NO_JUPYTER) python -m gerador.momento qual
+LIGA_CMD_CONFERIR  := $(NO_JUPYTER) python -m gerador.momento conferir
+include liga.mk
+
 export UID := $(shell id -u)
 export GID := $(shell id -g)
 
@@ -19,9 +31,10 @@ $(shell [ -f .env ] || cp .env.example .env 2>/dev/null)
 -include .env
 export PORTA_JUPYTER PORTA_SPARK_UI
 
-.PHONY: ajuda verificar subir carregar status derruba limpar logs consertar diagnostico \
+.PHONY: ajuda verificar instalar subir carregar status derruba limpar logs consertar diagnostico \
         jupyter conferir progresso gabarito refazer testar-trilha \
-        cenario dica cenarios testar-cenarios conferir-docs
+        cenario dica cenarios testar-cenarios conferir-docs testar-docs \
+        testar-sem-solucao testar-com-solucao
 
 ajuda:  ## mostra esta ajuda
 	@echo ""
@@ -39,13 +52,13 @@ ajuda:  ## mostra esta ajuda
 verificar:   ## confere Docker, portas e memoria ANTES de subir
 	@bash scripts/verificar.sh
 
-subir:       ## sobe o JupyterLab e gera o clickstream na primeira vez
-	$(DC) up -d --build
+subir:       ## baixa o que falta, sobe o JupyterLab e gera o clickstream na primeira vez
+	$(DC) up -d
 	@echo "aguardando o container ficar pronto..."
 	@bash scripts/esperar.sh
 	@$(NO_JUPYTER) bash carga/carregar.sh
 	@echo ""
-	@echo "  Tudo no ar. Abra o JupyterLab: http://localhost:$${PORTA_JUPYTER:-9161}"
+	@echo "  Tudo no ar. Abra o JupyterLab: http://localhost:${PORTA_JUPYTER:-9161}"
 	@echo "  Primeira vez? Continue em trilha/01_limite_da_maquina/README.md"
 	@echo "  Voltando?     make status mostra onde você parou"
 	@echo ""
@@ -75,7 +88,7 @@ diagnostico: ## junta tudo que o instrutor precisa para te ajudar
 
 # ---------------------------------------------------------------- trabalho
 jupyter:     ## mostra o endereco do JupyterLab
-	@echo "  http://localhost:$${PORTA_JUPYTER:-9161}"
+	@echo "  http://localhost:${PORTA_JUPYTER:-9161}"
 
 # ---------------------------------------------------------------- provas
 conferir:    ## fiz certo? uma etapa (e=1) ou um chamado (c=j1)
@@ -125,3 +138,21 @@ testar-cenarios: ## (manutencao) abre, reprova e desfaz cada chamado; s=PASTA te
 
 conferir-docs:   ## (manutencao) confere links, comandos make e arquivos citados
 	@$(NO_JUPYTER) python tests/conferir_docs.py 2>/dev/null || python3 tests/conferir_docs.py
+
+testar-docs:     ## (manutencao) sentinela da familia + links, comandos make e etapas da documentacao
+	@python3 checar_familia.py
+	@python3 tests/conferir_docs.py
+
+# -------------------------------------------------------- provas (publico/privado)
+testar-sem-solucao: subir ## (prova publica) etapas e chamados reprovam sem nada feito + docs
+	@bash scripts/esperar.sh
+	@$(NO_JUPYTER) python tests/testar_trilha.py --so-reprova
+	@$(NO_JUPYTER) python tests/testar_cenarios.py
+	@$(MAKE) --no-print-directory testar-docs
+
+testar-com-solucao: subir ## (prova privada) aplica as solucoes: aprovam, e as erradas reprovam (SOLUCOES=<pasta>)
+	@test -n "$(SOLUCOES)" || (echo "uso: make testar-com-solucao SOLUCOES=<pasta das solucoes>" && exit 1)
+	@bash scripts/esperar.sh
+	@$(NO_JUPYTER) python tests/testar_trilha.py
+	@rm -rf saida/solucoes; mkdir -p saida && cp -r "$(SOLUCOES)" saida/solucoes
+	@$(NO_JUPYTER) python tests/testar_cenarios.py --solucoes saida/solucoes; r=$$?; rm -rf saida/solucoes; exit $$r

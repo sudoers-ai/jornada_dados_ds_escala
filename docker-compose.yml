@@ -1,11 +1,15 @@
 # ==========================================================================
 # Liga Sudoers - Advanced Analytics em Escala
 #
-#   jupyter   JupyterLab com pandas, DuckDB e Spark (em modo local): onde
-#             voce trabalha, mede e decide.
+#   liga-dados  imagem SO de dados: entrega o MOMENTO congelado da Liga (o
+#               universo de 500 pessoas, 200 produtos e 6 aneis de fraude)
+#               num volume e encerra. A extensao do curso le este universo e
+#               gera, por cima, o clickstream de seis meses.
+#   jupyter     JupyterLab com pandas, DuckDB e Spark (em modo local): onde
+#               voce trabalha, mede e decide.
 #
-# Repositorio AUTOCONTIDO: nao depende de nenhum outro repo no ar.
-# As portas so ficam visiveis na sua maquina (127.0.0.1).
+# As imagens vem da FAMILIA da Jornada, travadas em liga.versao. Nada sai para
+# a internet. As portas so ficam visiveis na sua maquina (127.0.0.1).
 #
 # O LIMITE DE MEMORIA (mem_limit) e de proposito: ele simula o que um notebook
 # de 8 GB tem livre para trabalhar. E contra esse limite que a etapa 1 mede.
@@ -14,13 +18,16 @@ name: jornada_dados_ds_escala
 
 services:
 
+  liga-dados:
+    image: ghcr.io/sudoers-ai/liga-dados:${MOMENTO}
+    container_name: ds_escala_dados
+    # popula o volume 'momento' com o conteudo da imagem e encerra
+    command: ["true"]
+    volumes:
+      - momento:/momento
+
   jupyter:
-    build:
-      context: ./ferramentas
-      args:
-        UID: "${UID:-1000}"
-        GID: "${GID:-1000}"
-    image: jornada_dados_ds_escala/jupyter
+    image: ghcr.io/sudoers-ai/liga-spark:${FAMILIA}
     container_name: ds_escala_jupyter
     hostname: jupyter
     # roda com o SEU usuario: os arquivos que voce salvar continuam seus
@@ -28,23 +35,48 @@ services:
     environment:
       TZ: America/Sao_Paulo
       PYTHONPATH: /app
+      # HOME e user.home gravaveis: o JupyterLab e o gateway do Spark precisam
+      HOME: /tmp
+      MPLCONFIGDIR: /tmp/matplotlib
+      _JAVA_OPTIONS: -Duser.home=/tmp
+      HADOOP_USER_NAME: liga
       # o limite de memoria do container, em MB, visivel para o Python
       LIMITE_MB: "2048"
+      # o momento (universo da Liga) que a extensao do clickstream le
+      MOMENTO: ${MOMENTO}
+      LIGA_MOMENTO_DIR: /momento
     ports:
       - "127.0.0.1:${PORTA_JUPYTER:-9161}:8888"
       - "127.0.0.1:${PORTA_SPARK_UI:-9162}:4040"
     volumes:
       - ./:/app
+      - momento:/momento:ro
     working_dir: /app
     # o teto de memoria: o laboratorio inteiro cabe aqui dentro
     mem_limit: 2g
     memswap_limit: 2g
+    depends_on:
+      liga-dados:
+        condition: service_completed_successfully
+    command:
+      - jupyter
+      - lab
+      - --ip=0.0.0.0
+      - --port=8888
+      - --no-browser
+      - --IdentityProvider.token=
+      - --ServerApp.password=
+      - --ServerApp.root_dir=/app
+      - --LabApp.default_url=/lab/tree/notebooks
     healthcheck:
       test: ["CMD-SHELL", "curl -fsS http://localhost:8888/api >/dev/null"]
       interval: 5s
       timeout: 5s
       retries: 60
     networks: [ds_net]
+
+volumes:
+  momento:
 
 networks:
   ds_net:

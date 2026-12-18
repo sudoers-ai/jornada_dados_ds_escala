@@ -1,6 +1,6 @@
 # O relatório dos últimos 30 dias muda a cada dia (com os mesmos dados)
 
-**De:** Caio, analista de produto
+**De:** Bruno, de Produto
 
 Tenho um relatório que mostra **os eventos por dia nos últimos 30 dias** do
 clickstream. O problema: ele dá números diferentes dependendo do dia em que eu

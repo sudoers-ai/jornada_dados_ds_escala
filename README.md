@@ -59,7 +59,7 @@ workload analítico precisa sair de uma máquina — e como provar isso com medi
 
 * [ ] **Docker** e **Docker Compose v2**
 * [ ] **`make`**
-* [ ] ~3 GB de RAM livres e ~1 GB de disco
+* [ ] ~3 GB de RAM livres e ~3 GB de disco (a imagem da Jornada tem ~2,3 GB)
 * [ ] Um navegador (o JupyterLab abre nele)
 
 > **Você não precisa instalar Python, Jupyter, pandas, DuckDB nem Spark.** Tudo
@@ -103,28 +103,42 @@ make --version
 make verificar
 ```
 
-### 4. Suba o ambiente
+### 4. Baixe as ferramentas da Jornada
+
+```bash
+make instalar
+```
+
+Baixa as imagens prontas da Jornada (Python, JupyterLab, Spark e o universo da
+Liga), travadas em `liga.versao`. Só na primeira vez; depois ficam guardadas no
+seu computador. Você não instala Python, pandas, DuckDB nem Spark na máquina.
+
+> Se um dia aparecer "há versão nova", é porque a Jornada melhorou as
+> ferramentas. Enquanto você estiver no meio de um chamado, nada muda. Quando
+> quiser atualizar, feche os chamados abertos e rode `make atualizar`.
+
+### 5. Suba o ambiente
 
 ```bash
 make subir
 ```
 
-Na primeira vez ele monta a imagem (alguns minutos) e **gera o clickstream**
-determinístico (seis meses, um arquivo por dia). No fim, mostra o endereço do
-JupyterLab e o orçamento de memória da disciplina.
+Sobe o JupyterLab e, na primeira vez, **gera o clickstream** determinístico
+(seis meses, um arquivo por dia) a partir do universo da Liga. No fim, mostra o
+endereço do JupyterLab e o orçamento de memória da disciplina.
 
-### 5. Abra o JupyterLab
+### 6. Abra o JupyterLab
 
 No navegador: **http://localhost:9161**. Abre na pasta `notebooks`, com os
 quatro notebooks da trilha. Não pede senha.
 
-### 6. Veja onde você está
+### 7. Veja onde você está
 
 ```bash
 make status
 ```
 
-### 7. Confira o ambiente (etapa 0)
+### 8. Confira o ambiente (etapa 0)
 
 ```bash
 make conferir e=0

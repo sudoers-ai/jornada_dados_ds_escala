@@ -1,6 +1,6 @@
 # Um aparelho está em muitas contas, e a contagem quebra
 
-**De:** Bianca, analista de segurança
+**De:** Marta, da Prevenção a Fraude
 
 Eu conto **quantas contas distintas usam cada aparelho** (`device_id`) para
 achar anel de fraude. Na maioria dos aparelhos é uma conta só, e a conta roda

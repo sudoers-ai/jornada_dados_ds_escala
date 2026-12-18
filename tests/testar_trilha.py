@@ -36,6 +36,9 @@ def limpar():
 
 
 def main():
+    # --so-reprova (prova publica): so confere que cada etapa REPROVA com nada
+    # feito; nao aplica o gabarito (nao revela a resposta pronta).
+    so_reprova = "--so-reprova" in sys.argv
     erros = []
     print("Limpando os resultados do aluno (resultados/, saida/)...")
     limpar()
@@ -45,19 +48,24 @@ def main():
             print("  %s❌%s etapa %d passou sem nada feito" % (R, F, e))
         else:
             print("  %s✅%s etapa %d reprova com nada feito" % (V, F, e))
+        if so_reprova:
+            continue
         if not gabarito.aplicar(e):
             erros.append("etapa %d não passou com o gabarito" % e)
             print("  %s❌%s etapa %d não passou nem com o gabarito" % (R, F, e))
         else:
             print("  %s✅%s etapa %d passa com o gabarito" % (V, F, e))
-    ok = conferiu("todas")
+    ok = True if so_reprova else conferiu("todas")
     print()
     if erros or not ok:
         for x in erros:
             print("%s❌%s %s" % (R, F, x))
         print("%s❌ Trilha com problema(s).%s" % (R, F))
         return 1
-    print("%s✅ Trilha: todas as etapas reprovam com nada feito e passam com o gabarito.%s" % (V, F))
+    if so_reprova:
+        print("%s✅ Trilha: todas as etapas reprovam com nada feito.%s" % (V, F))
+    else:
+        print("%s✅ Trilha: todas as etapas reprovam com nada feito e passam com o gabarito.%s" % (V, F))
     return 0
 
 

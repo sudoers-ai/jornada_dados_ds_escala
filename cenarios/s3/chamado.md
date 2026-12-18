@@ -1,6 +1,6 @@
 # A atividade recomeça do zero toda noite
 
-**De:** Rafa, engenheiro de dados
+**De:** Diego, da Engenharia de Dados
 
 A gente mantém o **total de eventos acumulado por cliente** (quantos eventos
 cada cliente já teve, somando todos os dias). Hoje esse total é **recalculado do
