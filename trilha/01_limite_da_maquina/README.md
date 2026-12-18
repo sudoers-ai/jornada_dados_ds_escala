@@ -25,9 +25,14 @@ só a velocidade, não o limite.
 > 💡 O `liga.medir` mede com segurança: lê um dia de cada vez e soma, sem nunca
 > juntar tudo na memória. Assim a medida nunca trava a sua máquina.
 
-> 📺 **Para começar** (opcional, ~7 min):
-> - [Diferenças entre BI e Data Science](https://www.youtube.com/watch?v=hjhMhx9cqEM&list=PLG3GQy8QFLFg) (3 min) — por que o cientista de dados esbarra em volume
-> - [A importância de saber usar os tipos de dados](https://www.youtube.com/watch?v=TOvULYGOGes&list=PLG3GQy8QFLFg) (9 min) — como o tipo de cada coluna decide a memória
+<!-- videos:inicio -->
+## 🎬 Vídeos e artigos desta etapa
+
+- [Grandes Dados  O Gargalo da Sua Máquina Explicado](https://www.youtube.com/shorts/fvLcETEyRyE) — corte rápido
+- [Aula 03 - Diferenças entre BI e Data Science](https://www.youtube.com/watch?v=hjhMhx9cqEM)
+- [Aula 03 - A importância de saber usar os tipos de dados](https://www.youtube.com/watch?v=TOvULYGOGes)
+- [Capítulo 3: O Grão, o Dado e a Máquina — A Nova Cadeia Produtiva Digital](https://medium.com/@aquino.vale/cap%C3%ADtulo-3-o-gr%C3%A3o-o-dado-e-a-m%C3%A1quina-a-nova-cadeia-produtiva-digital-8bac3aab6705) — artigo
+<!-- videos:fim -->
 
 ## ▶️ Passo a passo
 

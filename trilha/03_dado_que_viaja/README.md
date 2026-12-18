@@ -23,9 +23,14 @@ que muda é a forma de executá-la.
 > ⚠️ O Spark sobe um processo Java dentro do container. A primeira célula leva
 > alguns segundos.
 
-> 📺 **Para esta etapa** (opcional, ~25 min):
-> - [Ecossistema Hadoop](https://www.youtube.com/watch?v=POWd8nSVXt0&list=PLD3-a_5KsN3k7ZFM6GK-Ju7lf4grBcLtI) (14 min) — de onde vem o processamento distribuído
-> - [DataLake](https://www.youtube.com/watch?v=QnKoXtrKfgs&list=PLD3-a_5KsN3k7ZFM6GK-Ju7lf4grBcLtI) (11 min) — onde os dados distribuídos ficam
+<!-- videos:inicio -->
+## 🎬 Vídeos e artigos desta etapa
+
+- [Engenharia de Dados  Domine o Armazenamento Distribuído!](https://www.youtube.com/shorts/Mih933R15Qc) — corte rápido
+- [03 - Ecossistema Hadoop - Sudoers](https://www.youtube.com/watch?v=POWd8nSVXt0)
+- [02 - DataLake - Sudoers](https://www.youtube.com/watch?v=QnKoXtrKfgs)
+- [Um pouco sobre processamento massivo paralelo](https://medium.com/@aquino.vale/um-pouco-sobre-processamento-massivo-paralelo-5111ea82dfce) — artigo
+<!-- videos:fim -->
 
 ## ▶️ Passo a passo
 

@@ -1,4 +1,6 @@
 .env
+.liga.lock
+/ferramentas/.passwd
 __pycache__/
 *.pyc
 .ipynb_checkpoints/

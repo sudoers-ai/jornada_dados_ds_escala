@@ -1,6 +1,6 @@
 # Os meses não somam o total depois que particionei os arquivos
 
-**De:** Rafa, engenheiro de dados
+**De:** Diego, da Engenharia de Dados
 
 Para o relatório mensal ler mais rápido, separei o clickstream em **seis
 partições, uma por mês** (blocos de 30 dias, na ordem das datas), e conto os
@@ -16,3 +16,11 @@ O script está em `chamados/p2.py`, na função `resolver()`, que devolve
 
 **Resolvido quando:** `resolver()` devolve os eventos de cada um dos 6 meses
 batendo com a referência, e a soma dos seis igual ao total geral.
+
+<!-- videos:inicio -->
+## 💡 Dica de apoio (grátis)
+
+Esta dica é grátis: o material explica o conceito por trás do chamado, não a resposta.
+
+- [Como Spark Processa Dados  Particionamento é Essencial!](https://www.youtube.com/shorts/0MiaV2wY-gg) — corte rápido
+<!-- videos:fim -->

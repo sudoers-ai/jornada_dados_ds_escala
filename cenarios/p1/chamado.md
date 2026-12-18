@@ -1,6 +1,6 @@
 # Os dois motores dão números diferentes
 
-**De:** Bianca, analista de segurança
+**De:** Marta, da Prevenção a Fraude
 
 Preciso de uma coisa simples: **quantos aparelhos distintos** (o campo
 `device_id`) a Liga teve em cada mês dos seis meses de clickstream. É o número

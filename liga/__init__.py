@@ -13,6 +13,14 @@ Ferramentas da disciplina. Nos notebooks:
     conferir(1)                -> confere a etapa 1
     progresso()                -> o seu placar
 """
+import os
+
+# O kernel do JupyterLab nasce na pasta do notebook (notebooks/), mas os caminhos
+# dos notebooks (dados/, resultados/, saida/...) e a conferencia partem da raiz do
+# repositorio. Ao importar a ferramenta, voltamos para a raiz: o que o notebook
+# grava e o que o make conferir le ficam no mesmo lugar.
+os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
 from liga.comum import (atividade_pandas, atividade_referencia, carregar_colunar,  # noqa: F401
                         carregar_cru, footprint_mb, manifesto, medir, medir_colunar, orcamento_mb)
 from liga.conferir import conferir            # noqa: F401

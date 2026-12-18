@@ -1,6 +1,6 @@
 # A atividade diária salva ocupa memória (e disco) demais
 
-**De:** Rafa, engenheiro de dados
+**De:** Diego, da Engenharia de Dados
 
 A gente salva a **atividade diária por cliente** (eventos, sessões, aparelhos,
 tempo e compras por cliente e por dia) para o time de fraude usar. O arquivo
@@ -16,3 +16,11 @@ atividade diária.
 **Resolvido quando:** `resolver()` devolve só as colunas da atividade
 (`id_pessoa`, `dia`, `eventos`, `sessoes`, `aparelhos`, `duracao_ms`,
 `compras`), com os números certos, e o parquet fica pequeno.
+
+<!-- videos:inicio -->
+## 💡 Dica de apoio (grátis)
+
+Esta dica é grátis: o material explica o conceito por trás do chamado, não a resposta.
+
+- [Grandes Dados  O Gargalo da Sua Máquina Explicado](https://www.youtube.com/shorts/fvLcETEyRyE) — corte rápido
+<!-- videos:fim -->

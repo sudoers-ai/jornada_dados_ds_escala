@@ -59,7 +59,7 @@ workload analítico precisa sair de uma máquina — e como provar isso com medi
 
 * [ ] **Docker** e **Docker Compose v2**
 * [ ] **`make`**
-* [ ] ~3 GB de RAM livres e ~1 GB de disco
+* [ ] ~3 GB de RAM livres e ~3 GB de disco (a imagem da Jornada tem ~2,3 GB)
 * [ ] Um navegador (o JupyterLab abre nele)
 
 > **Você não precisa instalar Python, Jupyter, pandas, DuckDB nem Spark.** Tudo
@@ -103,28 +103,42 @@ make --version
 make verificar
 ```
 
-### 4. Suba o ambiente
+### 4. Baixe as ferramentas da Jornada
+
+```bash
+make instalar
+```
+
+Baixa as imagens prontas da Jornada (Python, JupyterLab, Spark e o universo da
+Liga), travadas em `liga.versao`. Só na primeira vez; depois ficam guardadas no
+seu computador. Você não instala Python, pandas, DuckDB nem Spark na máquina.
+
+> Se um dia aparecer "há versão nova", é porque a Jornada melhorou as
+> ferramentas. Enquanto você estiver no meio de um chamado, nada muda. Quando
+> quiser atualizar, feche os chamados abertos e rode `make atualizar`.
+
+### 5. Suba o ambiente
 
 ```bash
 make subir
 ```
 
-Na primeira vez ele monta a imagem (alguns minutos) e **gera o clickstream**
-determinístico (seis meses, um arquivo por dia). No fim, mostra o endereço do
-JupyterLab e o orçamento de memória da disciplina.
+Sobe o JupyterLab e, na primeira vez, **gera o clickstream** determinístico
+(seis meses, um arquivo por dia) a partir do universo da Liga. No fim, mostra o
+endereço do JupyterLab e o orçamento de memória da disciplina.
 
-### 5. Abra o JupyterLab
+### 6. Abra o JupyterLab
 
 No navegador: **http://localhost:9161**. Abre na pasta `notebooks`, com os
 quatro notebooks da trilha. Não pede senha.
 
-### 6. Veja onde você está
+### 7. Veja onde você está
 
 ```bash
 make status
 ```
 
-### 7. Confira o ambiente (etapa 0)
+### 8. Confira o ambiente (etapa 0)
 
 ```bash
 make conferir e=0
@@ -215,33 +229,47 @@ em `dados/manifesto.json`. Os seus resultados vão para `resultados/` e `saida/`
 
 ---
 
-## 📺 Recursos complementares
+<!-- videos:inicio apoio -->
+## 🎬 Cortes de apoio
 
-Vídeos do canal da Sudoers. São opcionais: assista antes da etapa indicada.
+Cortes rápidos sobre processamento distribuído e os limites de uma máquina só.
 
-**Antes de começar**
-- [Diferenças entre BI e Data Science](https://www.youtube.com/watch?v=hjhMhx9cqEM&list=PLG3GQy8QFLFg) (3 min) — por que o cientista esbarra em volume
-- [Mitos e verdades no mundo dos dados](https://www.youtube.com/watch?v=z9XmbYXEZR8&list=PLD3-a_5KsN3kBwoeBT78q1ZyARwtwhjwT) (4 min) — "preciso mesmo de um cluster?"
-- [O dia a dia do engenheiro de dados](https://www.youtube.com/watch?v=GXz5BNzqZlQ&list=PLD3-a_5KsN3kBwoeBT78q1ZyARwtwhjwT) (3 min) — a fronteira entre ciência e engenharia de dados
+**Processamento distribuído**
 
-**Etapa 1 — o limite da máquina**
-- [Tipos de Dados](https://www.youtube.com/watch?v=vr0Ku2Bzgqg&list=PLG3GQy8QFLFg) (2 min)
-- [A importância de saber usar os tipos de dados](https://www.youtube.com/watch?v=TOvULYGOGes&list=PLG3GQy8QFLFg) (9 min)
+- [Grandes Dados  O Gargalo da Sua Máquina Explicado](https://www.youtube.com/shorts/fvLcETEyRyE)
+- [Como Spark Processa Dados  Particionamento é Essencial!](https://www.youtube.com/shorts/0MiaV2wY-gg)
+- [Engenharia de Dados  Domine o Armazenamento Distribuído!](https://www.youtube.com/shorts/Mih933R15Qc)
+- [Processamento Distribuído  A Nova Locomotiva da Humanidade](https://www.youtube.com/shorts/o0Tqy5DgRT0)
+- [Data Centers e Computação Distribuída  Nova Era](https://www.youtube.com/shorts/eoNOCNRgxjU)
 
-**Etapa 2 — antes de distribuir**
-- [Formatos de Arquivos: Hudi, Delta, Iceberg](https://www.youtube.com/watch?v=uqm6x2mjJuA&list=PLD3-a_5KsN3kBwoeBT78q1ZyARwtwhjwT) (2 min) — o formato colunar
-- [Delta parquet](https://www.youtube.com/watch?v=oZlhQDpP2o0&list=PLD3-a_5KsN3kBwoeBT78q1ZyARwtwhjwT) (1 min)
+**Tipos de dados**
 
-**Etapa 3 — o dado que viaja**
-- [Ecossistema Hadoop](https://www.youtube.com/watch?v=POWd8nSVXt0&list=PLD3-a_5KsN3k7ZFM6GK-Ju7lf4grBcLtI) (14 min) — de onde vem o processamento distribuído
-- [DataLake](https://www.youtube.com/watch?v=QnKoXtrKfgs&list=PLD3-a_5KsN3k7ZFM6GK-Ju7lf4grBcLtI) (11 min)
+- [Engenheiro de Dados  Tudo sobre Tipagem de Dados](https://www.youtube.com/shorts/pyyE-6BX-rw)
 
-**Etapa 4 — a matriz**
-- [Data Lake vs DW vs Lake House](https://www.youtube.com/watch?v=fypYvwFgwNQ&list=PLD3-a_5KsN3kBwoeBT78q1ZyARwtwhjwT) (4 min)
-- [Streaming](https://www.youtube.com/watch?v=gnHJrsGMIQc&list=PLD3-a_5KsN3kBwoeBT78q1ZyARwtwhjwT) (15 min) — lote × fluxo contínuo
-- [Ferramentas para Realtime](https://www.youtube.com/watch?v=PHh2s2NsfoQ&list=PLD3-a_5KsN3kBwoeBT78q1ZyARwtwhjwT) (5 min)
+**Streaming**
 
-O curso completo do Data Lake: [Curso Big Data para Engenheiro de Dados](https://www.youtube.com/playlist?list=PLD3-a_5KsN3k7ZFM6GK-Ju7lf4grBcLtI).
+- [Streaming de Dados](https://www.youtube.com/shorts/4Sd3pMO16Ak)
+<!-- videos:fim apoio -->
+
+<!-- videos:inicio aprofundar -->
+## Para aprofundar
+
+Aulas do [Curso Big Data para Engenheiro de Dados](https://www.youtube.com/playlist?list=PLD3-a_5KsN3k7ZFM6GK-Ju7lf4grBcLtI) e da Jornada Engenheiro de Dados que não ficaram em nenhuma etapa da trilha.
+
+**Engenharia de dados e data lake**
+
+- [Aula 11 - O dia a dia do engenheiro de dados](https://www.youtube.com/watch?v=GXz5BNzqZlQ)
+- [Zonas Data Lake](https://www.youtube.com/watch?v=LepiBOeFaIk)
+
+**Processamento em larga escala**
+
+- [Um pouco sobre processamento massivo paralelo](https://medium.com/@aquino.vale/um-pouco-sobre-processamento-massivo-paralelo-5111ea82dfce) — artigo
+- [Capítulo 10 — A Inteligência Distribuída: Quando a Civilização Aprendeu a Pensar](https://medium.com/@aquino.vale/cap%C3%ADtulo-10-a-intelig%C3%AAncia-distribu%C3%ADda-quando-a-civiliza%C3%A7%C3%A3o-aprendeu-a-pensar-172bf7d74f24) — artigo
+
+🇬🇧 Desafio Bilíngue: leia este artigo em inglês e converse sobre ele com o Cogno, em inglês, para ganhar a insígnia Bilíngue.
+
+- [A little about massive parallel processing](https://medium.com/@aquino.vale/a-little-about-massive-parallel-processing-66fec7ee8b6f)
+<!-- videos:fim aprofundar -->
 
 Deixe seu like e comentário nos vídeos: isso ajuda e incentiva nosso trabalho.
 

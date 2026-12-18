@@ -25,10 +25,15 @@ o processamento em lote que escala; processar em fluxo contínuo (streaming) é 
 disciplina de engenharia de dados, e aparece como uma coluna de "quando a
 decisão de negócio pede atualização contínua".
 
-> 📺 **Para esta etapa** (opcional, ~13 min):
-> - [Data Lake vs DW vs Lake House](https://www.youtube.com/watch?v=fypYvwFgwNQ&list=PLD3-a_5KsN3kBwoeBT78q1ZyARwtwhjwT) (4 min) — as alternativas de arquitetura
-> - [Streaming](https://www.youtube.com/watch?v=gnHJrsGMIQc&list=PLD3-a_5KsN3kBwoeBT78q1ZyARwtwhjwT) (15 min, assista o começo) — lote × fluxo contínuo
-> - [Ferramentas para Realtime](https://www.youtube.com/watch?v=PHh2s2NsfoQ&list=PLD3-a_5KsN3kBwoeBT78q1ZyARwtwhjwT) (5 min) — quando a decisão pede atualidade
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
+
+- [Processamento Distribuído  A Nova Locomotiva da Humanidade](https://www.youtube.com/shorts/o0Tqy5DgRT0) — corte rápido
+- [Aula 17 -  Data Lake vs  DW vs Lake House](https://www.youtube.com/watch?v=fypYvwFgwNQ)
+- [Aula 13 - Streaming](https://www.youtube.com/watch?v=gnHJrsGMIQc)
+- [Aula 18 -  Ferramentas para Realtime](https://www.youtube.com/watch?v=PHh2s2NsfoQ)
+- [Mitos e verdades no mundo dos dados](https://www.youtube.com/watch?v=z9XmbYXEZR8)
+<!-- videos:fim -->
 
 ## ▶️ Passo a passo
 

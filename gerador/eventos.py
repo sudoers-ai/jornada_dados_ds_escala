@@ -18,14 +18,26 @@ medida da etapa 1 sair igual em qualquer maquina.
 """
 from __future__ import annotations
 
+import os
 import random
+import sys
 from datetime import datetime, timedelta
 
 import numpy as np
 import pyarrow as pa
 
-from gerador.liga_sudoers_gen import (CATEGORIAS, DIAS_HISTORICO, MODELOS_DISPOSITIVO, N_PESSOAS, SEMENTE,
-                                      UF_LEGITIMAS, _geo_da_uf, gerar_universo)
+# O gerador canonico do universo Liga vem da familia de imagens (liga-base e
+# acima o trazem em /opt/liga/gerador). Daqui so usamos a LOGICA que gera o
+# clickstream novo (o geohash por UF) e as constantes do universo; os DADOS do
+# universo (pessoas, aparelhos, aneis) vem do momento, lidos por gerador.momento.
+for _p in ("/opt/liga/gerador", os.getenv("LIGA_GERADOR_DIR", "")):
+    if _p and os.path.isdir(_p) and _p not in sys.path:
+        sys.path.insert(0, _p)
+
+from liga_sudoers_gen import (DIAS_HISTORICO, MODELOS_DISPOSITIVO, N_PESSOAS, SEMENTE,  # noqa: E402
+                              UF_LEGITIMAS, _geo_da_uf)
+
+from gerador.momento import ler_universo  # noqa: E402
 
 HOJE = datetime(2026, 9, 1)            # a data de referencia: fixa, nunca now()
 DIAS = DIAS_HISTORICO                  # 180 dias = 6 meses
@@ -71,7 +83,7 @@ class Cadastro:
     """Quem sao os clientes e os produtos. Igual em todos os processos."""
 
     def __init__(self):
-        u = gerar_universo()
+        u = ler_universo()
         rng = np.random.default_rng([SEMENTE, 10_000])
         n = CLIENTES_NO_FIM
         modelos, ufs = np.array(MODELOS_DISPOSITIVO), np.array(UF_LEGITIMAS)
@@ -89,7 +101,7 @@ class Cadastro:
             for m in anel["membros"]:
                 self.em_anel[m] = True
                 self.anel_device[m], self.anel_modelo[m] = anel["device_id"], anel["dispositivo"]
-        self.categoria = np.array([""] + [CATEGORIAS[p["id_categoria"]][0] for p in u.produtos], dtype=object)
+        self.categoria = np.array([""] + [p["categoria"] for p in u.produtos], dtype=object)
         rnd = random.Random(SEMENTE)
         self.geo = np.array([[_geo_da_uf(uf, rnd)[0] for _ in range(300)] for uf in UF_LEGITIMAS], dtype=object)
 
