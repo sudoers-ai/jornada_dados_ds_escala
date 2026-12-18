@@ -1,0 +1,284 @@
+# 📈 Liga Sudoers — Advanced Analytics em Escala
+
+> Parte da **Jornada de Dados**, Mapa do Cientista de Dados. Esta disciplina é
+> sobre **decidir quando distribuir** — e, antes disso, descobrir que na maior
+> parte das vezes não é preciso.
+>
+> Este repositório é **autocontido**: não depende de nenhum outro. Você só
+> precisa de Docker e `make`.
+
+A análise de **seis meses de cliques** da Liga Sudoers trava o notebook do
+analista. Comprar memória? Trocar de ferramenta? Mudar a pergunta? Em vez de
+chutar, você vai **medir** — onde o pandas para, quanto dá para enxugar, o que o
+Spark muda — e, no fim, montar uma **matriz** e recomendar um caminho, com
+números.
+
+---
+
+## 🎯 O que você vai aprender
+
+Não é "como escrever um job Spark" (isso é engenharia de dados). É **quando** um
+workload analítico precisa sair de uma máquina — e como provar isso com medidas.
+
+| Conceito | A pergunta que ele responde |
+|---|---|
+| **Limite de memória** | "A partir de que volume o pandas para?" |
+| **Footprint e tipos** | "Por que o mesmo dado ocupa 5x mais como texto?" |
+| **Formato colunar** | "Como ler só o que preciso?" |
+| **Processamento distribuído** | "O que o Spark faz por baixo?" |
+| **Shuffle** | "Qual é o passo caro, e por quê?" |
+| **Matriz de decisão** | "Distribuir compensa para este workload?" |
+
+---
+
+## 🧭 Como a disciplina funciona
+
+```
+  VOCÊ MEDE / DECIDE         O REPOSITÓRIO CONFERE          VOCÊ VÊ O EFEITO
+┌─────────────────┐       ┌───────────────────────────┐   ┌──────────────────────┐
+│ notebook no      │       │ make conferir e=N         │   │ a mesma análise      │
+│ JupyterLab       │ ────► │                           │ ─►│ cabendo, ou          │
+│ (pandas/DuckDB/  │       │ ✅ bate com a referência  │   │ distribuída no Spark │
+│  Spark)          │       │ ❌ diz o que ainda falta  │   │                      │
+└─────────────────┘       └───────────────────────────┘   └──────────────────────┘
+```
+
+1. **Cada etapa é um notebook guiado.** Você mede, constrói ou decide, e salva o
+   resultado em `resultados/` ou `saida/`.
+2. **Toda etapa termina com uma prova.** A conferência compara o que você
+   produziu com a resposta certa, que o repositório conhece porque os dados são
+   determinísticos.
+3. **As etapas de decisão têm "Sua vez":** uma resposta que só você grava.
+4. **Dois comandos dizem onde você está.** `make status` e `make conferir e=N`.
+5. **Travou?** Toda etapa tem gabarito: `make gabarito e=N`.
+
+---
+
+## ✅ Pré-requisitos
+
+* [ ] **Docker** e **Docker Compose v2**
+* [ ] **`make`**
+* [ ] ~3 GB de RAM livres e ~1 GB de disco
+* [ ] Um navegador (o JupyterLab abre nele)
+
+> **Você não precisa instalar Python, Jupyter, pandas, DuckDB nem Spark.** Tudo
+> roda dentro de um container. O Spark roda em **modo local**, sem cluster.
+
+### 🪟 Estou no Windows (a maioria da turma)
+
+Siga primeiro o guia **[Preparando o Windows](./docs/windows.md)** (WSL2, Docker
+Desktop e `make`, cerca de 20 minutos). Depois, continue do passo
+[3. Confira o terreno](#3-confira-o-terreno).
+
+> ⚠️ No Windows, **os comandos da trilha são digitados no terminal do Ubuntu
+> (WSL)**, nunca no PowerShell. O JupyterLab você abre no navegador do Windows.
+
+### 🐧 Estou no Linux ou no Mac
+
+Além do Docker, falta só o `make`: `sudo apt install make` (Ubuntu/Debian),
+`sudo dnf install make` (Fedora) ou `xcode-select --install` (Mac).
+
+---
+
+## ▶️ Começando em 5 minutos
+
+### 1. Baixe o repositório
+
+```bash
+cd ~
+git clone https://github.com/sudoers-ai/jornada_dados_ds_escala.git
+cd jornada_dados_ds_escala
+```
+
+### 2. Confira se você tem o `make`
+
+```bash
+make --version
+```
+
+### 3. Confira o terreno
+
+```bash
+make verificar
+```
+
+### 4. Suba o ambiente
+
+```bash
+make subir
+```
+
+Na primeira vez ele monta a imagem (alguns minutos) e **gera o clickstream**
+determinístico (seis meses, um arquivo por dia). No fim, mostra o endereço do
+JupyterLab e o orçamento de memória da disciplina.
+
+### 5. Abra o JupyterLab
+
+No navegador: **http://localhost:9161**. Abre na pasta `notebooks`, com os
+quatro notebooks da trilha. Não pede senha.
+
+### 6. Veja onde você está
+
+```bash
+make status
+```
+
+### 7. Confira o ambiente (etapa 0)
+
+```bash
+make conferir e=0
+```
+
+---
+
+## 🗺️ A trilha
+
+Cada etapa tem um **roteiro** (README da pasta `trilha/`) e um **notebook**.
+Leia o roteiro, depois abra o notebook. Siga na ordem.
+
+| # | Etapa | Notebook | Você faz | A prova |
+|---|---|---|---|---|
+| 1 | [O limite da máquina](./trilha/01_limite_da_maquina/README.md) | `01_limite_da_maquina` | mede onde o pandas para | `make conferir e=1` |
+| 2 | [Antes de distribuir](./trilha/02_antes_de_distribuir/README.md) | `02_antes_de_distribuir` | faz a análise caber de novo | `make conferir e=2` |
+| 3 | [O dado que viaja](./trilha/03_dado_que_viaja/README.md) | `03_dado_que_viaja` | roda no Spark e lê o plano | `make conferir e=3` |
+| 4 | [A matriz](./trilha/04_matriz/README.md) | `04_matriz` | compara e recomenda | `make conferir e=4` |
+
+Tempo estimado: de 3 a 4 horas. É a disciplina mais **teórica** do mapa: o foco
+é decidir, não construir o job. O ambiente guarda o seu progresso entre uma aula
+e outra.
+
+---
+
+## 🧭 Onde eu parei? Fiz certo?
+
+Dois comandos acompanham você pela trilha. Eles olham o **estado** (os dados e os
+arquivos que você produziu), e não o que você digitou, e não mexem no seu
+trabalho.
+
+```bash
+make status          # onde eu parei?  o serviço e o resumo de cada etapa
+make conferir e=2    # fiz certo?      uma etapa, item por item
+```
+
+| Símbolo | Quer dizer |
+|---|---|
+| ✅ | está feito e está certo |
+| ❌ | falta fazer, ou ficou diferente do esperado (o texto diz o que resolve) |
+
+O que cada conferência olha:
+
+| Comando | O que é conferido |
+|---|---|
+| `make conferir e=0` | o JupyterLab responde, o clickstream foi gerado, os notebooks estão na pasta |
+| `make conferir e=1` | `resultados/01_limite.csv` bate com a referência, e a sua resposta foi escrita |
+| `make conferir e=2` | `saida/atividade.parquet` bate com a referência, e a memória enxuta cabe |
+| `make conferir e=3` | `saida/atividade_spark` é igual ao resultado local, e a sua resposta foi escrita |
+| `make conferir e=4` | a matriz tem as alternativas coerentes com as medidas, e a recomendação foi escrita |
+
+---
+
+## 🚨 Chamados do dia a dia
+
+Depois da trilha, vem o trabalho de verdade: alguém da Liga abre um chamado, e o
+problema aparece **no seu ambiente**. São 3 chamados 🟢 Júnior (`j1` a `j3`)
+prontos; 🟡 Pleno e 🔴 Sênior chegam depois.
+
+| Comando | O que faz |
+|---|---|
+| `make cenarios` | lista os chamados: abertos, resolvidos e as dicas vistas |
+| `make cenario c=j1` | abre o chamado `j1`: copia o script com o problema e mostra o pedido |
+| `make dica c=j1` | a próxima dica (são 3) |
+| `make conferir c=j1` | resolveu? sem estragar o resto? |
+| `make cenario c=0` | desfaz os chamados abertos (os seus arquivos ficam) |
+
+Cada chamado entrega um arquivo `chamados/<c>.py` com uma função `resolver()`
+que você corrige. O problema está sempre no `resolver()`: mexer nos dados não
+resolve, e o `make gabarito` (da trilha) também não fecha chamado.
+
+> Quem é da Liga Sudoers abre os chamados pela **Jornada**, na tela **Meu
+> trabalho**, onde cada chamado tem relógio e vale 🪙 moedas da Liga.
+
+Para quem mantém o repositório: [como os chamados são feitos](./cenarios/README.md).
+
+---
+
+## 🚪 O que subiu
+
+| Serviço | Endereço | Para quê |
+|---|---|---|
+| **JupyterLab** | http://localhost:9161 | onde você trabalha |
+| **Spark UI** | http://localhost:9162 | o painel do Spark, enquanto um notebook o mantém de pé |
+
+Os dados ficam em `dados/bruto/eventos` (um CSV por dia) e o resumo da geração
+em `dados/manifesto.json`. Os seus resultados vão para `resultados/` e `saida/`.
+
+---
+
+## 📺 Recursos complementares
+
+Vídeos do canal da Sudoers. São opcionais: assista antes da etapa indicada.
+
+**Antes de começar**
+- [Diferenças entre BI e Data Science](https://www.youtube.com/watch?v=hjhMhx9cqEM&list=PLG3GQy8QFLFg) (3 min) — por que o cientista esbarra em volume
+- [Mitos e verdades no mundo dos dados](https://www.youtube.com/watch?v=z9XmbYXEZR8&list=PLD3-a_5KsN3kBwoeBT78q1ZyARwtwhjwT) (4 min) — "preciso mesmo de um cluster?"
+- [O dia a dia do engenheiro de dados](https://www.youtube.com/watch?v=GXz5BNzqZlQ&list=PLD3-a_5KsN3kBwoeBT78q1ZyARwtwhjwT) (3 min) — a fronteira entre ciência e engenharia de dados
+
+**Etapa 1 — o limite da máquina**
+- [Tipos de Dados](https://www.youtube.com/watch?v=vr0Ku2Bzgqg&list=PLG3GQy8QFLFg) (2 min)
+- [A importância de saber usar os tipos de dados](https://www.youtube.com/watch?v=TOvULYGOGes&list=PLG3GQy8QFLFg) (9 min)
+
+**Etapa 2 — antes de distribuir**
+- [Formatos de Arquivos: Hudi, Delta, Iceberg](https://www.youtube.com/watch?v=uqm6x2mjJuA&list=PLD3-a_5KsN3kBwoeBT78q1ZyARwtwhjwT) (2 min) — o formato colunar
+- [Delta parquet](https://www.youtube.com/watch?v=oZlhQDpP2o0&list=PLD3-a_5KsN3kBwoeBT78q1ZyARwtwhjwT) (1 min)
+
+**Etapa 3 — o dado que viaja**
+- [Ecossistema Hadoop](https://www.youtube.com/watch?v=POWd8nSVXt0&list=PLD3-a_5KsN3k7ZFM6GK-Ju7lf4grBcLtI) (14 min) — de onde vem o processamento distribuído
+- [DataLake](https://www.youtube.com/watch?v=QnKoXtrKfgs&list=PLD3-a_5KsN3k7ZFM6GK-Ju7lf4grBcLtI) (11 min)
+
+**Etapa 4 — a matriz**
+- [Data Lake vs DW vs Lake House](https://www.youtube.com/watch?v=fypYvwFgwNQ&list=PLD3-a_5KsN3kBwoeBT78q1ZyARwtwhjwT) (4 min)
+- [Streaming](https://www.youtube.com/watch?v=gnHJrsGMIQc&list=PLD3-a_5KsN3kBwoeBT78q1ZyARwtwhjwT) (15 min) — lote × fluxo contínuo
+- [Ferramentas para Realtime](https://www.youtube.com/watch?v=PHh2s2NsfoQ&list=PLD3-a_5KsN3kBwoeBT78q1ZyARwtwhjwT) (5 min)
+
+O curso completo do Data Lake: [Curso Big Data para Engenheiro de Dados](https://www.youtube.com/playlist?list=PLD3-a_5KsN3k7ZFM6GK-Ju7lf4grBcLtI).
+
+Deixe seu like e comentário nos vídeos: isso ajuda e incentiva nosso trabalho.
+
+---
+
+## 📚 Material de apoio
+
+* [📖 Glossário](./docs/glossario.md) — footprint, shuffle, colunar, workload... em português claro
+* [🪟 Preparando o Windows](./docs/windows.md) — WSL2, Docker Desktop e `make`
+* [✅ Checklist do aluno](./docs/checklist.md) — para marcar o que já fez
+* [❓ FAQ](./docs/faq.md) — erros comuns e como resolver
+* [⌨️ Comandos](./docs/comandos.md) — todo `make` e o que ele faz
+
+---
+
+## 🧰 Comandos do dia a dia
+
+```bash
+make ajuda          # lista todos os comandos
+make status         # onde eu parei?
+make conferir e=2   # fiz certo? confere uma etapa (aqui, a 2)
+make progresso      # o seu placar
+make cenarios       # os chamados do dia a dia (depois da trilha)
+make derruba        # para tudo, MANTENDO o seu trabalho
+make subir          # volta de onde parou
+make diagnostico    # relatório completo para o instrutor
+```
+
+---
+
+## 🤝 Contribuição
+
+Contribuições são bem-vindas! Abra uma *issue* ou envie um *pull request*.
+
+## 📜 Licença
+
+Este projeto está licenciado sob a **Licença SUDOERS**.
+
+---
+
+# ➡️ Comece em [trilha/01_limite_da_maquina/README.md](./trilha/01_limite_da_maquina/README.md)

@@ -1,0 +1,77 @@
+# 4️⃣ A matriz
+
+> ⬅️ Anterior: [3. O dado que viaja](../03_dado_que_viaja/README.md) · [README principal](../../README.md) · Etapa 4 de 4
+
+| | |
+|---|---|
+| **Notebook** | `notebooks/04_matriz.ipynb` |
+| **Você constrói** | a matriz e a recomendação para o workload da Liga |
+| **A prova** | `make conferir e=4` |
+| **Tempo** | 40 minutos |
+
+## 🎯 Por que esta etapa existe
+
+Você mediu três coisas: o limite do pandas cru (etapa 1), o ganho de enxugar
+(etapa 2) e o Spark distribuído (etapa 3). Esta etapa é a **decisão**: juntar
+tudo numa **matriz de alternativas** e recomendar um caminho para o workload da
+Liga — seis meses de cliques, a atividade diária recalculada numa máquina.
+
+A regra de ouro da disciplina: **distribuir é uma decisão de volume e de custo,
+não o ponto de partida.** A matriz existe para a recomendação se apoiar nas suas
+medidas, e para registrar o **limite** da escolha (quando ela deixaria de valer).
+
+Batch e streaming entram aqui só como **teoria**: na matriz, o Spark representa
+o processamento em lote que escala; processar em fluxo contínuo (streaming) é a
+disciplina de engenharia de dados, e aparece como uma coluna de "quando a
+decisão de negócio pede atualização contínua".
+
+> 📺 **Para esta etapa** (opcional, ~13 min):
+> - [Data Lake vs DW vs Lake House](https://www.youtube.com/watch?v=fypYvwFgwNQ&list=PLD3-a_5KsN3kBwoeBT78q1ZyARwtwhjwT) (4 min) — as alternativas de arquitetura
+> - [Streaming](https://www.youtube.com/watch?v=gnHJrsGMIQc&list=PLD3-a_5KsN3kBwoeBT78q1ZyARwtwhjwT) (15 min, assista o começo) — lote × fluxo contínuo
+> - [Ferramentas para Realtime](https://www.youtube.com/watch?v=PHh2s2NsfoQ&list=PLD3-a_5KsN3kBwoeBT78q1ZyARwtwhjwT) (5 min) — quando a decisão pede atualidade
+
+## ▶️ Passo a passo
+
+1. Abra **`04_matriz.ipynb`**.
+2. Seção **4.1**: monte a matriz com as suas medidas (pandas cru, pandas
+   colunar, DuckDB, Spark) e o "cabe no orçamento" de cada uma. Ela salva
+   `resultados/04_matriz.csv`.
+
+## ✍️ Sua vez
+
+Em `resultados/04_recomendacao.md`, escreva **qual alternativa você recomenda
+para o workload da Liga, usando as medidas, e qual é o limite dessa escolha**
+(a partir de que ponto o Spark passaria a compensar). É a sua decisão de
+projeto — a conferência verifica que você a registrou.
+
+## ✔️ Confira a etapa 4
+
+<!-- rodar: shell -->
+```bash
+make conferir e=4
+```
+
+A conferência checa que a matriz tem as quatro alternativas, que o "cabe no
+orçamento" é coerente com as suas medidas (pandas cru não cabe, pandas colunar
+cabe) e que você escreveu a recomendação. Travou? `make gabarito e=4`.
+
+## 🆘 Se deu errado
+
+| O que apareceu | O que fazer |
+|---|---|
+| `falta uma linha para cada alternativa` | a matriz precisa de `pandas_cru`, `pandas_colunar`, `duckdb` e `spark` |
+| `pandas_cru NÃO cabe no orçamento` | corrija o `cabe_no_orcamento` com a medida da etapa 1 |
+| `falta resultados/04_recomendacao.md` | rode a célula da "Sua vez" e escreva a recomendação |
+
+## ✅ Antes de seguir
+
+* [ ] Montei a matriz com as minhas medidas
+* [ ] Recomendei um caminho e registrei o limite dele
+* [ ] `make conferir e=4` termina com **✅ Etapa 4 conferida**
+
+---
+
+# 🏁 Trilha completa
+
+Siga para os **chamados do dia a dia**: `make cenarios`. E veja o seu placar com
+`make progresso`.
