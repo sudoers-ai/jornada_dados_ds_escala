@@ -61,7 +61,7 @@ subir:       ## baixa o que falta, sobe o JupyterLab e gera o clickstream na pri
 	@bash scripts/esperar.sh
 	@$(NO_JUPYTER) bash carga/carregar.sh
 	@echo ""
-	@echo "  Tudo no ar. Abra o JupyterLab: http://localhost:${PORTA_JUPYTER:-9161}"
+	@echo "  Tudo no ar. Abra o JupyterLab: http://localhost:$(or $(PORTA_JUPYTER),9161)"
 	@echo "  Primeira vez? Continue em trilha/01_limite_da_maquina/README.md"
 	@echo "  Voltando?     make status mostra onde você parou"
 	@echo ""
@@ -91,7 +91,7 @@ diagnostico: ## junta tudo que o instrutor precisa para te ajudar
 
 # ---------------------------------------------------------------- trabalho
 jupyter:     ## mostra o endereco do JupyterLab
-	@echo "  http://localhost:${PORTA_JUPYTER:-9161}"
+	@echo "  http://localhost:$(or $(PORTA_JUPYTER),9161)"
 
 # ---------------------------------------------------------------- provas
 conferir:    ## fiz certo? uma etapa (e=1) ou um chamado (c=j1)
