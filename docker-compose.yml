@@ -19,7 +19,7 @@ name: jornada_dados_ds_escala
 services:
 
   liga-dados:
-    image: ghcr.io/sudoers-ai/liga-dados:${MOMENTO}
+    image: ghcr.io/sudoers-ai/liga-dados:${MOMENTO:-v1-padrao-2026-09}
     container_name: ds_escala_dados
     # popula o volume 'momento' com o conteudo da imagem e encerra
     command: ["true"]
@@ -27,7 +27,7 @@ services:
       - momento:/momento
 
   jupyter:
-    image: ghcr.io/sudoers-ai/liga-spark:${FAMILIA}
+    image: ghcr.io/sudoers-ai/liga-spark:${FAMILIA:-2027.1}
     container_name: ds_escala_jupyter
     hostname: jupyter
     # roda com o SEU usuario: os arquivos que voce salvar continuam seus
@@ -43,7 +43,7 @@ services:
       # o limite de memoria do container, em MB, visivel para o Python
       LIMITE_MB: "2048"
       # o momento (universo da Liga) que a extensao do clickstream le
-      MOMENTO: ${MOMENTO}
+      MOMENTO: ${MOMENTO:-v1-padrao-2026-09}
       LIGA_MOMENTO_DIR: /momento
     ports:
       - "127.0.0.1:${PORTA_JUPYTER:-9161}:8888"
