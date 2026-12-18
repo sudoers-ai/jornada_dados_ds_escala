@@ -27,6 +27,9 @@ include liga.mk
 export UID := $(shell id -u)
 export GID := $(shell id -g)
 
+# o Spark precisa que o UID dos containers exista em /etc/passwd (no runner e
+# 1001, fora da imagem): geramos ferramentas/.passwd e o montamos no compose.
+$(shell RUNUID=$(UID) RUNGID=$(GID) bash scripts/passwd.sh 2>/dev/null)
 $(shell [ -f .env ] || cp .env.example .env 2>/dev/null)
 -include .env
 export PORTA_JUPYTER PORTA_SPARK_UI

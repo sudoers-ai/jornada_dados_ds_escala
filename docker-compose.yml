@@ -50,6 +50,9 @@ services:
       - "127.0.0.1:${PORTA_SPARK_UI:-9162}:4040"
     volumes:
       - ./:/app
+      # o Spark (JVM + Hadoop UGI) exige o UID em /etc/passwd; no runner e 1001,
+      # fora da imagem. ferramentas/.passwd e gerado pelo Makefile antes de subir.
+      - ./ferramentas/.passwd:/etc/passwd:ro
       - momento:/momento:ro
     working_dir: /app
     # o teto de memoria: o laboratorio inteiro cabe aqui dentro
