@@ -79,3 +79,7 @@ artigos_aprofundar:
   Processamento em larga escala:
     - 5111ea82dfce
     - 172bf7d74f24
+
+# Desafio Bilingue: artigos em ingles (so ids), no fim de "Para aprofundar".
+desafio_bilingue:
+  - 66fec7ee8b6f
