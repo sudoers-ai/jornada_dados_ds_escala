@@ -67,6 +67,14 @@ aprofundar:
     - LepiBOeFaIk
 
 # Artigos do Medium (só ids: o código no fim da URL, do catálogo do Medium). Crônicas da história dos dados.
+artigos_etapas:
+  01_limite_da_maquina:
+    - 8bac3aab6705
+  03_dado_que_viaja:
+    - 5111ea82dfce
+artigos_chamados:
+  s1:
+    - 5111ea82dfce
 artigos_aprofundar:
   Processamento em larga escala:
     - 5111ea82dfce

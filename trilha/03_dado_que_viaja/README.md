@@ -24,11 +24,12 @@ que muda é a forma de executá-la.
 > alguns segundos.
 
 <!-- videos:inicio -->
-## 🎬 Vídeos desta etapa
+## 🎬 Vídeos e artigos desta etapa
 
 - [Engenharia de Dados  Domine o Armazenamento Distribuído!](https://www.youtube.com/shorts/Mih933R15Qc) — corte rápido
 - [03 - Ecossistema Hadoop - Sudoers](https://www.youtube.com/watch?v=POWd8nSVXt0)
 - [02 - DataLake - Sudoers](https://www.youtube.com/watch?v=QnKoXtrKfgs)
+- [Um pouco sobre processamento massivo paralelo](https://medium.com/@aquino.vale/um-pouco-sobre-processamento-massivo-paralelo-5111ea82dfce) — artigo
 <!-- videos:fim -->
 
 ## ▶️ Passo a passo

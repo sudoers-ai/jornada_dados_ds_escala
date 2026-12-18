@@ -26,11 +26,12 @@ só a velocidade, não o limite.
 > juntar tudo na memória. Assim a medida nunca trava a sua máquina.
 
 <!-- videos:inicio -->
-## 🎬 Vídeos desta etapa
+## 🎬 Vídeos e artigos desta etapa
 
 - [Grandes Dados  O Gargalo da Sua Máquina Explicado](https://www.youtube.com/shorts/fvLcETEyRyE) — corte rápido
 - [Aula 03 - Diferenças entre BI e Data Science](https://www.youtube.com/watch?v=hjhMhx9cqEM)
 - [Aula 03 - A importância de saber usar os tipos de dados](https://www.youtube.com/watch?v=TOvULYGOGes)
+- [Capítulo 3: O Grão, o Dado e a Máquina — A Nova Cadeia Produtiva Digital](https://medium.com/@aquino.vale/cap%C3%ADtulo-3-o-gr%C3%A3o-o-dado-e-a-m%C3%A1quina-a-nova-cadeia-produtiva-digital-8bac3aab6705) — artigo
 <!-- videos:fim -->
 
 ## ▶️ Passo a passo

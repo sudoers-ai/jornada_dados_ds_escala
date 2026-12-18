@@ -25,4 +25,5 @@ recomendação certa — distribuir só quando realmente não cabe numa máquina
 Esta dica é grátis: o material explica o conceito por trás do chamado, não a resposta.
 
 - [Mitos e verdades no mundo dos dados](https://www.youtube.com/watch?v=z9XmbYXEZR8)
+- [Um pouco sobre processamento massivo paralelo](https://medium.com/@aquino.vale/um-pouco-sobre-processamento-massivo-paralelo-5111ea82dfce) — artigo
 <!-- videos:fim -->
