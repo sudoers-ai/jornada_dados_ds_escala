@@ -16,3 +16,9 @@ O script está em `chamados/p2.py`, na função `resolver()`, que devolve
 
 **Resolvido quando:** `resolver()` devolve os eventos de cada um dos 6 meses
 batendo com a referência, e a soma dos seis igual ao total geral.
+
+<!-- videos:inicio -->
+## 🎬 Vídeos que ajudam neste chamado
+
+- [Como Spark Processa Dados  Particionamento é Essencial!](https://www.youtube.com/shorts/0MiaV2wY-gg) — corte rápido
+<!-- videos:fim -->

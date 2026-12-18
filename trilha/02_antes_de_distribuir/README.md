@@ -25,9 +25,14 @@ Com isso, a mesma análise — a **atividade diária por cliente** (eventos,
 sessões, aparelhos, tempo, compras) — volta a caber no orçamento, e dá
 **exatamente o mesmo resultado**.
 
-> 📺 **Para esta etapa** (opcional, ~4 min):
-> - [Tipos de Dados](https://www.youtube.com/watch?v=vr0Ku2Bzgqg&list=PLG3GQy8QFLFg) (2 min) — o alicerce do que encolhe a memória
-> - [Formatos de Arquivos: Hudi, Delta, Iceberg](https://www.youtube.com/watch?v=uqm6x2mjJuA&list=PLD3-a_5KsN3kBwoeBT78q1ZyARwtwhjwT) (2 min) — por que o formato colunar
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
+
+- [Engenheiro de Dados  Tudo sobre Tipagem de Dados](https://www.youtube.com/shorts/pyyE-6BX-rw) — corte rápido
+- [Aula 02 - Tipos de Dados](https://www.youtube.com/watch?v=vr0Ku2Bzgqg)
+- [Aula 12 - Formatos de Arquivos (Hudi, Delta, Iceberg)](https://www.youtube.com/watch?v=uqm6x2mjJuA)
+- [Aula 11 - Delta parquet](https://www.youtube.com/watch?v=oZlhQDpP2o0)
+<!-- videos:fim -->
 
 ## ▶️ Passo a passo
 

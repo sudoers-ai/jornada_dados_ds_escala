@@ -16,3 +16,9 @@ atividade diária.
 **Resolvido quando:** `resolver()` devolve só as colunas da atividade
 (`id_pessoa`, `dia`, `eventos`, `sessoes`, `aparelhos`, `duracao_ms`,
 `compras`), com os números certos, e o parquet fica pequeno.
+
+<!-- videos:inicio -->
+## 🎬 Vídeos que ajudam neste chamado
+
+- [Grandes Dados  O Gargalo da Sua Máquina Explicado](https://www.youtube.com/shorts/fvLcETEyRyE) — corte rápido
+<!-- videos:fim -->

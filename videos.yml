@@ -1,0 +1,66 @@
+# videos.yml - videos e cortes do curso de Analytics em escala, por etapa e por chamado,
+# mais os cortes de apoio e as aulas para aprofundar. So ids: os titulos vem
+# SEMPRE do catalogo (verbatim). Nunca inventar id nem titulo.
+# Gere/confira com: python3 gerar_videos.py [--conferir]
+canal: "@TalkSudoers"
+catalogo: ferramentas/familia/videos/canal_2026-12-18.tsv
+curso_readme: README.md
+etapas_glob: trilha/*/README.md
+chamados_path: cenarios/{c}/chamado.md
+
+# Videos por etapa. A chave e o nome da pasta da etapa. O corte rapido (quando o
+# canal tem um que case) vem primeiro, depois as aulas. As aulas que ja estavam
+# ligadas a mao foram mantidas. Etapa sem nada que case fica sem secao.
+etapas:
+  01_limite_da_maquina:
+    - fvLcETEyRyE
+    - hjhMhx9cqEM
+    - TOvULYGOGes
+  02_antes_de_distribuir:
+    - pyyE-6BX-rw
+    - vr0Ku2Bzgqg
+    - uqm6x2mjJuA
+    - oZlhQDpP2o0
+  03_dado_que_viaja:
+    - Mih933R15Qc
+    - POWd8nSVXt0
+    - QnKoXtrKfgs
+  04_matriz:
+    - o0Tqy5DgRT0
+    - fypYvwFgwNQ
+    - gnHJrsGMIQc
+    - PHh2s2NsfoQ
+    - z9XmbYXEZR8
+
+# Um corte por chamado do Junior quando o canal tem um que case; p e s so com casamento claro.
+chamados:
+  j1:
+    - fvLcETEyRyE
+  j3:
+    - fvLcETEyRyE
+  p2:
+    - 0MiaV2wY-gg
+  s1:
+    - z9XmbYXEZR8
+
+# Cortes de apoio, agrupados por tema.
+apoio_titulo: "## 🎬 Cortes de apoio"
+apoio_intro: "Cortes rápidos sobre processamento distribuído e os limites de uma máquina só."
+apoio:
+  Processamento distribuído:
+    - fvLcETEyRyE
+    - 0MiaV2wY-gg
+    - Mih933R15Qc
+    - o0Tqy5DgRT0
+    - eoNOCNRgxjU
+  Tipos de dados:
+    - pyyE-6BX-rw
+  Streaming:
+    - 4Sd3pMO16Ak
+
+# Aulas mais longas, para quem quer ir alem da trilha (as que nao estao em nenhuma etapa).
+aprofundar_intro: "Aulas do [Curso Big Data para Engenheiro de Dados](https://www.youtube.com/playlist?list=PLD3-a_5KsN3k7ZFM6GK-Ju7lf4grBcLtI) e da Jornada Engenheiro de Dados que não ficaram em nenhuma etapa da trilha."
+aprofundar:
+  Engenharia de dados e data lake:
+    - GXz5BNzqZlQ
+    - LepiBOeFaIk
