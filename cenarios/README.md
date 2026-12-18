@@ -22,9 +22,9 @@ os CSVs determinísticos.
 
 * **🟢 Júnior:** o pedido diz o que está errado e onde olhar. A conferência aponta o problema.
 * **🟡 Pleno:** o pedido traz só o sintoma; a causa fica escondida. A conferência conta o que
-  não bate e dá um exemplo, sem dizer qual linha. *(entrega 2)*
+  não bate e dá um exemplo, sem dizer qual linha.
 * **🔴 Sênior:** o pedido diz o que precisa acontecer, e o como é decisão do aluno. A
-  conferência roda o trabalho dele em vários casos. *(entrega 2)*
+  conferência roda o trabalho dele em vários casos.
 
 ## As regras
 
@@ -38,9 +38,10 @@ os CSVs determinísticos.
 ## Estado em 18/12/2026
 
 * 🟢 Júnior (j1, j2, j3): **prontos** (entrega 1).
-* 🟡 Pleno (p1, p2, p3) e 🔴 Sênior (s1, s2, s3): **a fazer** (entrega 2). Quando chegarem,
-  é só criar `cenarios/p1/` (etc.) com os mesmos cinco arquivos; o motor e o
-  `make testar-cenarios` já os reconhecem (a lista está em `liga/cenarios.py`, `ORDEM`).
+* 🟡 Pleno (p1, p2, p3): **prontos** (entrega 2). Temas: *shuffle* e distinto que não soma
+  entre pedaços (p1), borda de partição (p2) e amostra × total exato (p3).
+* 🔴 Sênior (s1, s2, s3): **prontos** (entrega 2). Temas: a decisão de distribuir (s1),
+  chave quente / *skew* (s2) e processamento incremental × recálculo do zero (s3).
 
 ## Testar
 

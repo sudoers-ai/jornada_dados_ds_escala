@@ -180,8 +180,8 @@ O que cada conferência olha:
 ## 🚨 Chamados do dia a dia
 
 Depois da trilha, vem o trabalho de verdade: alguém da Liga abre um chamado, e o
-problema aparece **no seu ambiente**. São 3 chamados 🟢 Júnior (`j1` a `j3`)
-prontos; 🟡 Pleno e 🔴 Sênior chegam depois.
+problema aparece **no seu ambiente**. São 9 chamados: 🟢 Júnior (`j1` a `j3`),
+🟡 Pleno (`p1` a `p3`) e 🔴 Sênior (`s1` a `s3`).
 
 | Comando | O que faz |
 |---|---|

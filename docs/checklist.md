@@ -42,9 +42,11 @@ você parou; `make conferir e=N` confere a etapa `N`, item por item.
 
 ### 5) Chamados do dia a dia
 
-* [ ] `make cenarios` lista os chamados do Júnior
-* [ ] `make cenario c=j1` e `make conferir c=j1`: **resolvido**
-* [ ] `make conferir c=j2` e `make conferir c=j3`: resolvidos
+* [ ] `make cenarios` lista os chamados (🟢 Júnior, 🟡 Pleno, 🔴 Sênior)
+* [ ] 🟢 `make cenario c=j1` e `make conferir c=j1`: **resolvido**
+* [ ] 🟢 `make conferir c=j2` e `make conferir c=j3`: resolvidos
+* [ ] 🟡 `make cenario c=p1` … `c=p3` e `make conferir c=p1` … `c=p3`: resolvidos
+* [ ] 🔴 `make cenario c=s1` … `c=s3` e `make conferir c=s1` … `c=s3`: resolvidos
 
 ### Ao fim de cada aula
 
