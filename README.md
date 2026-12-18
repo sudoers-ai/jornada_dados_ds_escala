@@ -1,4 +1,5 @@
 # 📈 Liga Sudoers — Advanced Analytics em Escala
+<!-- JORNADA_NOME: pendente -->
 
 > Parte da **Jornada de Dados**, Mapa do Cientista de Dados. Esta disciplina é
 > sobre **decidir quando distribuir** — e, antes disso, descobrir que na maior
@@ -196,7 +197,7 @@ que você corrige. O problema está sempre no `resolver()`: mexer nos dados não
 resolve, e o `make gabarito` (da trilha) também não fecha chamado.
 
 > Quem é da Liga Sudoers abre os chamados pela **Jornada**, na tela **Meu
-> trabalho**, onde cada chamado tem relógio e vale 🪙 moedas da Liga.
+> trabalho**, onde cada chamado tem relógio e vale tokens de conhecimento da Liga.
 
 Para quem mantém o repositório: [como os chamados são feitos](./cenarios/README.md).
 

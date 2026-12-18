@@ -13,7 +13,6 @@ import json
 import os
 import shutil
 import sys
-import time
 
 import pandas as pd
 from pyarrow import csv
@@ -40,7 +39,6 @@ def main():
         print("   Para apagar e gerar de novo: make carregar args=--limpar")
         return
     print("Gerando %d dias (%d meses) de clickstream da Liga Sudoers..." % (ev.DIAS, ev.MESES))
-    inicio = time.time()
     shutil.rmtree(BRUTO, ignore_errors=True)
     os.makedirs(PASTA)
     cadastro = ev.Cadastro()
@@ -76,8 +74,8 @@ def main():
     with open(MANIFESTO, "w", encoding="utf-8") as fh:
         json.dump(manifesto, fh, indent=1)
     limite = next((v["meses"] for v in volumes if not v["cabe"]), None)
-    print("\033[92m✅ %s eventos, %.0f MB em %d arquivos\033[0m (%.0fs)"
-          % (format(total["eventos"], ",d").replace(",", "."), csv_acc / 1024 / 1024, ev.DIAS, time.time() - inicio))
+    print("\033[92m✅ %s eventos, %.0f MB em %d arquivos\033[0m"
+          % (format(total["eventos"], ",d").replace(",", "."), csv_acc / 1024 / 1024, ev.DIAS))
     print("   orçamento: %d MB · o pandas estoura a partir do mês %s"
           % (ev.ORCAMENTO_MB, limite if limite else "— (nunca, aumente o volume)"))
 

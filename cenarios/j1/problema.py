@@ -9,7 +9,7 @@ limitar a leitura para o notebook parar de travar — mas agora os números est�
 errados, porque joga fora quase tudo.
 
 Corrija a função resolver(): ela deve devolver um DataFrame com as colunas
-'mes' (1 a 6, pelo mês do calendário) e 'compras' (o total do mês), lendo
+'mes' (o número do mês do calendário) e 'compras' (o total do mês), lendo
 TODOS os dados.
 """
 import pandas as pd

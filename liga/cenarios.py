@@ -17,7 +17,7 @@ Cada chamado e uma pasta em cenarios/<c>/:
                           define resolver(): e essa funcao que a conferencia roda.
     conferir.py           define checar(resolver) -> [(ok, texto)]: a prova.
 
-O repositorio nao sabe de moedas: o relogio e as moedas sao do app (Jornada).
+O repositorio nao sabe de tokens: o relogio e os tokens de conhecimento sao do app (Jornada).
 O estado fica em .cenarios.json (fora do git).
 """
 import datetime
