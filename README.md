@@ -260,6 +260,11 @@ Aulas do [Curso Big Data para Engenheiro de Dados](https://www.youtube.com/playl
 
 - [Aula 11 - O dia a dia do engenheiro de dados](https://www.youtube.com/watch?v=GXz5BNzqZlQ)
 - [Zonas Data Lake](https://www.youtube.com/watch?v=LepiBOeFaIk)
+
+**Processamento em larga escala**
+
+- [Um pouco sobre processamento massivo paralelo](https://medium.com/@aquino.vale/um-pouco-sobre-processamento-massivo-paralelo-5111ea82dfce) — artigo
+- [Capítulo 10 — A Inteligência Distribuída: Quando a Civilização Aprendeu a Pensar](https://medium.com/@aquino.vale/cap%C3%ADtulo-10-a-intelig%C3%AAncia-distribu%C3%ADda-quando-a-civiliza%C3%A7%C3%A3o-aprendeu-a-pensar-172bf7d74f24) — artigo
 <!-- videos:fim aprofundar -->
 
 Deixe seu like e comentário nos vídeos: isso ajuda e incentiva nosso trabalho.

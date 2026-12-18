@@ -20,7 +20,9 @@ um dicionário com o workload e devolve `{"onde": "uma_maquina"}` ou
 recomendação certa — distribuir só quando realmente não cabe numa máquina.
 
 <!-- videos:inicio -->
-## 🎬 Vídeos que ajudam neste chamado
+## 💡 Dica de apoio (grátis)
+
+Esta dica é grátis: o material explica o conceito por trás do chamado, não a resposta.
 
 - [Mitos e verdades no mundo dos dados](https://www.youtube.com/watch?v=z9XmbYXEZR8)
 <!-- videos:fim -->

@@ -18,7 +18,9 @@ O script está em `chamados/p2.py`, na função `resolver()`, que devolve
 batendo com a referência, e a soma dos seis igual ao total geral.
 
 <!-- videos:inicio -->
-## 🎬 Vídeos que ajudam neste chamado
+## 💡 Dica de apoio (grátis)
+
+Esta dica é grátis: o material explica o conceito por trás do chamado, não a resposta.
 
 - [Como Spark Processa Dados  Particionamento é Essencial!](https://www.youtube.com/shorts/0MiaV2wY-gg) — corte rápido
 <!-- videos:fim -->
