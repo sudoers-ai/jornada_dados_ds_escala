@@ -49,11 +49,16 @@ sudo apt update && sudo apt install -y make git
 
 ## Passo 4 — O repositório, dentro do Linux
 
+Digite uma linha de cada vez:
+
 ```bash
-cd ~
+mkdir -p ~/jornada
+cd ~/jornada
 git clone https://github.com/sudoers-ai/jornada_dados_ds_escala.git
 cd jornada_dados_ds_escala
 ```
+
+É a mesma pasta do botão **Instalar**, então a Jornada reconhece a cópia. Se ela já estiver aberta, recarregue a página.
 
 > ⚠️ **Clone dentro do Linux (`~`), não numa pasta do Windows (`/mnt/c/...`).**
 > O Docker fica lento lendo o disco do Windows, e os finais de linha podem
@@ -76,7 +81,7 @@ Pronto. Volte ao README e siga do passo **[3. Confira o terreno](../README.md#3-
 |---|---|
 | `make: command not found` | abra o terminal do **Ubuntu**; se já está nele, refaça o passo 3 |
 | `Cannot connect to the Docker daemon` | abra o Docker Desktop e espere a baleia parar |
-| Tudo muito lento | rode `pwd`: se começar com `/mnt/`, clone de novo dentro de `~` |
+| Tudo muito lento | rode `pwd`: se começar com `/mnt/`, clone de novo dentro de `~/jornada` |
 | `ports are not available` no `make subir` | outra coisa usa a 9161/9162; edite o `.env` (`nano .env`), troque a porta e rode `make subir` de novo |
 | O computador fica sem memória | feche o que não usa; o laboratório cabe em ~2 GB |
 
