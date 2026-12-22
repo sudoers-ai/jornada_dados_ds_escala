@@ -31,7 +31,8 @@ def checar(resolver):
     linhas.append((tem_meses, "há uma linha para cada um dos %d meses" % len(ref)))
     total_got = int(got["compras"].sum()); total_ref = int(ref["compras"].sum())
     linhas.append((total_got == total_ref,
-                   "o total de compras bate: %d (esperado %d)" % (total_got, total_ref)))
+                   "o total de compras bate: %d" % total_got if total_got == total_ref
+                   else "o total de compras ainda não bate: veio %d" % total_got))
     if tem_meses:
         merged = got.merge(ref, on="mes", suffixes=("_seu", "_ref"))
         iguais = (merged["compras_seu"] == merged["compras_ref"]).all()
