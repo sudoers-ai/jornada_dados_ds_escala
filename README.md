@@ -266,10 +266,6 @@ Aulas do [Curso Big Data para Engenheiro de Dados](https://www.youtube.com/playl
 
 - [Um pouco sobre processamento massivo paralelo](https://medium.com/@aquino.vale/um-pouco-sobre-processamento-massivo-paralelo-5111ea82dfce) — artigo
 - [Capítulo 10 — A Inteligência Distribuída: Quando a Civilização Aprendeu a Pensar](https://medium.com/@aquino.vale/cap%C3%ADtulo-10-a-intelig%C3%AAncia-distribu%C3%ADda-quando-a-civiliza%C3%A7%C3%A3o-aprendeu-a-pensar-172bf7d74f24) — artigo
-
-🇬🇧 Desafio Bilíngue: leia este artigo em inglês e converse sobre ele com o Cogno, em inglês, para ganhar a insígnia Bilíngue.
-
-- [A little about massive parallel processing](https://medium.com/@aquino.vale/a-little-about-massive-parallel-processing-66fec7ee8b6f)
 <!-- videos:fim aprofundar -->
 
 Deixe seu like e comentário nos vídeos: isso ajuda e incentiva nosso trabalho.
