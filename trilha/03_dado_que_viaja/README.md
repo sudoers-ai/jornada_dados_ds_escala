@@ -58,8 +58,9 @@ make conferir e=3
 ```
 
 A conferência compara `saida/atividade_spark` com a referência (tem que ser
-igual ao resultado local) e checa a sua resposta sobre o shuffle. Travou?
-`make gabarito e=3`.
+igual ao resultado local) e checa a sua resposta sobre o shuffle.
+
+🧭 **Travou?** Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve. Leia o «Se deu errado» da etapa, rode `make conferir e=3` para ver o que falta e peça ajuda na **Recepção** da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.
 
 ## 🆘 Se deu errado
 

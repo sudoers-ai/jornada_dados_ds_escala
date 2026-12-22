@@ -52,7 +52,7 @@ workload analítico precisa sair de uma máquina — e como provar isso com medi
    determinísticos.
 3. **As etapas de decisão têm "Sua vez":** uma resposta que só você grava.
 4. **Dois comandos dizem onde você está.** `make status` e `make conferir e=N`.
-5. **Travou?** Toda etapa tem gabarito: `make gabarito e=N`.
+5. 🧭 **Travou?** Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve. Leia o «Se deu errado» da etapa, rode `make conferir e=N` para ver o que falta e peça ajuda na **Recepção** da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.
 
 ---
 
@@ -209,7 +209,7 @@ problema aparece **no seu ambiente**. São 9 chamados: 🟢 Júnior (`j1` a `j3`
 
 Cada chamado entrega um arquivo `chamados/<c>.py` com uma função `resolver()`
 que você corrige. O problema está sempre no `resolver()`: mexer nos dados não
-resolve, e o `make gabarito` (da trilha) também não fecha chamado.
+resolve.
 
 > Quem é da Liga Sudoers abre os chamados pela **Jornada**, na tela **Meu
 > trabalho**, onde cada chamado tem relógio e vale tokens de conhecimento da Liga.

@@ -267,7 +267,11 @@ def conferiu(n=None, silencioso=True):
         if pend:
             print("%s❌ %d item(ns) a corrigir em %s.%s O texto de cada ❌ diz o que fazer."
                   % (R, len(pend), TITULO.get(n), F))
-            print("   %sTravou? make gabarito e=%d aplica a resposta pronta.%s" % (C, n, F))
+            print("%s   🧭 Travou? Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve.\n"
+                  "   Leia o «Se deu errado» da etapa, rode make conferir e=%d para ver o que falta e peça ajuda na Recepção da Liga (o grupo em que você entra pelo link que o Cogno te envia\n"
+                  "   no privado ao entrar na Liga): cole essa saída e marque o Oráculo.\n"
+                  "   Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.%s"
+                  % (C, n, F))
         else:
             print("%s✅ Etapa %d conferida.%s" % (V, n, F))
         print()
