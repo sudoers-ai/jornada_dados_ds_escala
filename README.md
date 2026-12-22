@@ -1,5 +1,6 @@
 # 📈 Liga Sudoers — Advanced Analytics em Escala
-<!-- JORNADA_NOME: pendente -->
+> 🗺️ **Na Jornada, este curso é «A análise que travou o computador».** Você mede, em vez de chutar: onde o pandas para, quanto dá para enxugar, o que o Spark muda, e recomenda um caminho com números.
+> Veja onde ele fica no [Mapa da Jornada](https://sudoers-ai.github.io/#/mapa/jornada_dados_ds_escala) e [como a Jornada funciona](https://sudoers-ai.github.io/#/como).
 
 > Parte da **Jornada de Dados**, Mapa do Cientista de Dados. Esta disciplina é
 > sobre **decidir quando distribuir** — e, antes disso, descobrir que na maior
