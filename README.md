@@ -86,11 +86,18 @@ Além do Docker, falta só o `make`: `sudo apt install make` (Ubuntu/Debian),
 
 ### 1. Baixe o repositório
 
+Digite uma linha de cada vez:
+
 ```bash
-cd ~
+mkdir -p ~/jornada
+cd ~/jornada
 git clone https://github.com/sudoers-ai/jornada_dados_ds_escala.git
 cd jornada_dados_ds_escala
 ```
+
+É a mesma pasta do botão **Instalar**, então a Jornada reconhece a cópia. Se ela já estiver aberta, recarregue a página.
+
+Já baixou em outra pasta e ainda não clicou em **Instalar**? No terminal, crie a pasta com `mkdir -p ~/jornada`, mova o curso com `mv ~/jornada_dados_ds_escala ~/jornada/` (se você baixou em outro lugar, troque `~/jornada_dados_ds_escala` por ele) e recarregue a página. Se já clicou, peça ajuda na Recepção da Liga antes de mover.
 
 ### 2. Confira se você tem o `make`
 
@@ -266,10 +273,6 @@ Aulas do [Curso Big Data para Engenheiro de Dados](https://www.youtube.com/playl
 
 - [Um pouco sobre processamento massivo paralelo](https://medium.com/@aquino.vale/um-pouco-sobre-processamento-massivo-paralelo-5111ea82dfce) — artigo
 - [Capítulo 10 — A Inteligência Distribuída: Quando a Civilização Aprendeu a Pensar](https://medium.com/@aquino.vale/cap%C3%ADtulo-10-a-intelig%C3%AAncia-distribu%C3%ADda-quando-a-civiliza%C3%A7%C3%A3o-aprendeu-a-pensar-172bf7d74f24) — artigo
-
-🇬🇧 Desafio Bilíngue: leia este artigo em inglês e converse sobre ele com o Cogno, em inglês, para ganhar a insígnia Bilíngue.
-
-- [A little about massive parallel processing](https://medium.com/@aquino.vale/a-little-about-massive-parallel-processing-66fec7ee8b6f)
 <!-- videos:fim aprofundar -->
 
 Deixe seu like e comentário nos vídeos: isso ajuda e incentiva nosso trabalho.
