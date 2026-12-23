@@ -21,7 +21,6 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, RAIZ)
 
 from liga.comum import C, F, R, V   # noqa: E402
-from liga import gabarito           # noqa: E402
 from liga.conferir import ETAPAS_QUE_CONTAM, conferiu  # noqa: E402
 
 
@@ -39,6 +38,8 @@ def main():
     # --so-reprova (prova publica): so confere que cada etapa REPROVA com nada
     # feito; nao aplica o gabarito (nao revela a resposta pronta).
     so_reprova = "--so-reprova" in sys.argv
+    if not so_reprova:
+        from liga import gabarito       # vem do repositorio privado de provas
     erros = []
     print("Limpando os resultados do aluno (resultados/, saida/)...")
     limpar()

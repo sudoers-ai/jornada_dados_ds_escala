@@ -35,7 +35,7 @@ $(shell [ -f .env ] || cp .env.example .env 2>/dev/null)
 export PORTA_JUPYTER PORTA_SPARK_UI
 
 .PHONY: ajuda verificar instalar subir carregar status derruba limpar logs consertar diagnostico \
-        jupyter conferir progresso gabarito refazer testar-trilha \
+        jupyter conferir progresso refazer testar-trilha \
         cenario dica cenarios testar-cenarios conferir-docs testar-docs \
         testar-sem-solucao testar-com-solucao
 
@@ -107,11 +107,6 @@ progresso:   ## o seu placar: o que já está pronto na trilha
 	@bash scripts/esperar.sh
 	@$(NO_JUPYTER) python -m liga.progresso
 
-gabarito:    ## aplica a RESPOSTA pronta de uma etapa (make gabarito e=1)
-	@test -n "$(e)" || (echo "uso: make gabarito e=N   (N de 1 a 4)" && exit 1)
-	@bash scripts/esperar.sh
-	@$(NO_JUPYTER) python -m liga.gabarito $(e)
-
 refazer:     ## apaga os seus resultados de uma etapa (make refazer e=1)
 	@test -n "$(e)" || (echo "uso: make refazer e=N" && exit 1)
 	@$(NO_JUPYTER) bash -c 'rm -f resultados/0$(e)_* ; [ "$(e)" = 2 ] && rm -rf saida/atividade.parquet ; [ "$(e)" = 3 ] && rm -rf saida/atividade_spark ; true'
@@ -130,9 +125,10 @@ cenarios:    ## os chamados do dia a dia: abertos, resolvidos e as dicas vistas
 	@bash scripts/cenario.sh listar
 
 # ---------------------------------------------------------------- manutencao
-testar-trilha:   ## (manutencao) aplica o gabarito de cada etapa e confere
+testar-trilha:   ## (manutencao) confere cada etapa com a trilha privada (SOLUCOES=<pasta>)
+	@test -n "$(SOLUCOES)" || (echo "uso: make testar-trilha SOLUCOES=<pasta das solucoes>" && exit 1)
 	@bash scripts/esperar.sh
-	@$(NO_JUPYTER) python tests/testar_trilha.py $(args)
+	@bash scripts/trilha_privada.sh "$(SOLUCOES)" $(NO_JUPYTER) python tests/testar_trilha.py $(args)
 
 testar-cenarios: ## (manutencao) abre, reprova e desfaz cada chamado; s=PASTA testa tambem as solucoes
 	@bash scripts/esperar.sh
@@ -165,6 +161,6 @@ testar-com-solucao: subir ## (prova privada) aplica as solucoes: aprovam, e as e
 	@test -n "$(SOLUCOES)" || (echo "uso: make testar-com-solucao SOLUCOES=<pasta das solucoes>" && exit 1)
 	@test -d "$(SOLUCOES)" || { echo "  A pasta das solucoes nao existe: $(SOLUCOES)"; exit 1; }
 	@bash scripts/esperar.sh
-	@$(NO_JUPYTER) python tests/testar_trilha.py
+	@bash scripts/trilha_privada.sh "$(SOLUCOES)" $(NO_JUPYTER) python tests/testar_trilha.py
 	@rm -rf saida/solucoes; mkdir -p saida && cp -r "$(SOLUCOES)" saida/solucoes
 	@$(NO_JUPYTER) python tests/testar_cenarios.py --solucoes saida/solucoes; r=$$?; rm -rf saida/solucoes; exit $$r

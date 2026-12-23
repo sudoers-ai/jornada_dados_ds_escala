@@ -90,6 +90,22 @@ for nb in sorted(arquivos(".ipynb")):
     if rodadas:
         erros.append("%s: tem %d celula(s) com saida; o aluno recebe os notebooks limpos" % (nb, len(rodadas)))
 
+# o gabarito da trilha fica so no repositorio privado de provas -----------
+for _raiz, _pastas, _nomes in os.walk(RAIZ):
+    _pastas[:] = [p for p in _pastas
+                  if p not in {".git", "__pycache__", "saida", "chamados", "node_modules", ".ipynb_checkpoints"}]
+    for _n in _nomes:
+        _rel = os.path.relpath(os.path.join(_raiz, _n), RAIZ)
+        if any(p.startswith("gabarito") for p in _rel.split(os.sep)):
+            erros.append("%s: o gabarito fica so no repositorio privado de provas" % _rel)
+        elif _n == "Makefile" or _n.endswith((".py", ".sh", ".md", ".txt", ".ipynb", ".yml", ".mk")):
+            with open(os.path.join(_raiz, _n), encoding="utf-8", errors="replace") as _fh:
+                if re.search(r"make +gabarit[o]", _fh.read()):
+                    erros.append("%s: ainda oferece o atalho de gabarito" % _rel)
+with open(os.path.join(RAIZ, "Makefile"), encoding="utf-8") as _fh:
+    if re.search(r"^gabarit[o][\w-]*:", _fh.read(), re.M):
+        erros.append("Makefile: o alvo de gabarito voltou ao curso")
+
 print("links: %d   comandos make: %d   notebooks: %d" % (n_links, n_make, n_nb))
 if erros:
     for e in erros:

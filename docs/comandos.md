@@ -25,7 +25,6 @@ Todo `make` da disciplina e o que ele faz. A lista também sai com `make ajuda`.
 | `make jupyter` | mostra o endereço do JupyterLab |
 | `make conferir e=1` | confere uma etapa (0 a 4), item por item |
 | `make progresso` | o seu placar na trilha |
-| `make gabarito e=1` | aplica a resposta pronta de uma etapa |
 | `make refazer e=1` | apaga os seus resultados de uma etapa |
 
 ## Chamados do dia a dia
@@ -41,6 +40,5 @@ Todo `make` da disciplina e o que ele faz. A lista também sai com `make ajuda`.
 
 | Comando | O que faz |
 |---|---|
-| `make testar-trilha` | aplica o gabarito de cada etapa e confere |
 | `make testar-cenarios` | abre, reprova e desfaz cada chamado (`s=PASTA` testa as soluções) |
 | `make conferir-docs` | confere links, comandos `make` e arquivos citados |

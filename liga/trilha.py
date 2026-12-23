@@ -52,7 +52,11 @@ def cmd_conferir(n):
     if pend:
         print("%s❌ %d item(ns) a corrigir.%s O texto de cada ❌ diz o que fazer. Roteiro: %s"
               % (R, len(pend), F, ROTEIRO[n]))
-        print("   %sTravou? make gabarito e=%d aplica a resposta pronta.%s" % (C, n, F))
+        print("%s   🧭 Travou? Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve.\n"
+              "   Leia o «Se deu errado» da etapa, rode make conferir e=%d para ver o que falta e peça ajuda na Recepção da Liga (o grupo em que você entra pelo link que o Cogno te envia\n"
+              "   no privado ao entrar na Liga): cole essa saída e marque o Oráculo.\n"
+              "   Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.%s"
+              % (C, n, F))
         print()
         return 1
     seguinte = ROTEIRO[n + 1] if n < max(ETAPAS) else "cenarios/ (make cenarios)"

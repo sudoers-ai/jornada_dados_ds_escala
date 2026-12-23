@@ -58,8 +58,9 @@ make conferir e=1
 ```
 
 A conferência bate a sua tabela com a referência (linhas, memória e `cabe`),
-confirma o mês do limite e checa que você escreveu a sua resposta. Travou?
-`make gabarito e=1` aplica a resposta pronta.
+confirma o mês do limite e checa que você escreveu a sua resposta.
+
+🧭 **Travou?** Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve. Leia o «Se deu errado» da etapa, rode `make conferir e=1` para ver o que falta e peça ajuda na **Recepção** da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.
 
 ## 🆘 Se deu errado
 
